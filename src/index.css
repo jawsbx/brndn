@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-canvas: light-dark(#f5f5f7, #0a0a0c);
+  --color-surface: light-dark(#ffffff, #161618);
+  --color-surface-2: light-dark(#f0f0f2, #1f1f23);
+  --color-surface-3: light-dark(#e8e8ec, #28282d);
+  --color-overlay: light-dark(rgb(255 255 255 / 0.72), rgb(22 22 24 / 0.72));
+
+  /* Text */
+  --color-ink: light-dark(#1d1d1f, #f5f5f7);
+  --color-ink-2: light-dark(#515154, #a1a1a6);
+  --color-ink-3: light-dark(#86868b, #6e6e73);
+
+  /* Lines */
+  --color-line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  --color-line-2: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.06));
+
+  /* Accents (Apple system palette) */
+  --color-accent: light-dark(#0071e3, #0a84ff);
+  --color-accent-soft: light-dark(rgb(0 113 227 / 0.12), rgb(10 132 255 / 0.18));
+  --color-positive: light-dark(#1d9a4a, #30d158);
+  --color-positive-soft: light-dark(rgb(52 199 89 / 0.14), rgb(48 209 88 / 0.16));
+  --color-caution: light-dark(#c77600, #ff9f0a);
+  --color-caution-soft: light-dark(rgb(255 159 10 / 0.16), rgb(255 159 10 / 0.16));
+  --color-negative: light-dark(#d70015, #ff453a);
+  --color-negative-soft: light-dark(rgb(255 59 48 / 0.12), rgb(255 69 58 / 0.16));
+  --color-violet: light-dark(#8944ab, #bf5af2);
+  --color-violet-soft: light-dark(rgb(175 82 222 / 0.13), rgb(191 90 242 / 0.16));
+
+  --radius-card: 0.875rem;
+
+  --shadow-pop:
+    0 0 0 1px light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08)),
+    0 10px 38px -10px rgb(0 0 0 / 0.35), 0 10px 20px -15px rgb(0 0 0 / 0.2);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px rgb(0 0 0 / 0.04);
+
+  --animate-drawer-in: drawer-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-drawer-out: drawer-out 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-fade-in: fade-in 0.18s ease-out;
+  --animate-fade-out: fade-out 0.15s ease-in;
+  --animate-pop-in: pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.97) translateY(2px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas font-sans text-[13px] text-ink antialiased;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+/* Subtle macOS-style scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.22)) transparent;
+}
+
+button {
+  cursor: default;
+}
