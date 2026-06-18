@@ -7,7 +7,18 @@ export interface JiraConfig {
 }
 
 function base(cfg: JiraConfig): string {
-  return cfg.baseUrl.replace(/\/+$/, '')
+  const cleaned = cfg.baseUrl.replace(/\/+$/, '')
+  try {
+    const parsed = new URL(cleaned)
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      throw new Error(`Unsupported protocol: ${parsed.protocol}`)
+    }
+    return `${parsed.protocol}//${parsed.host}${parsed.pathname}`
+  } catch {
+    throw new Error(
+      'Invalid Jira base URL — expected an http(s) URL like https://jira.example.com',
+    )
+  }
 }
 
 function get<T>(cfg: JiraConfig, path: string): Promise<T> {
@@ -304,6 +315,13 @@ export async function searchIssues(
   }
 }
 
+/** Escapes a value for safe interpolation inside a JQL quoted string. */
+export function escapeJqlString(value: string): string {
+  return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
+}
+
 export function issueUrl(baseUrl: string, key: string): string {
-  return `${baseUrl.replace(/\/+$/, '')}/browse/${key}`
+  const cleaned = baseUrl.replace(/\/+$/, '')
+  const safeKey = encodeURIComponent(key)
+  return `${cleaned}/browse/${safeKey}`
 }

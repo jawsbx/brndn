@@ -9,6 +9,7 @@ import { fetchBranches, fetchPullRequests, type GithubConfig } from '@/api/githu
 import type { JiraIssue, JiraSprintInfo, Selection, Snapshot, Team } from '@/types'
 import { mergeSprints, snapshotId, type SprintOption } from './selection'
 import { ApiError } from '@/api/http'
+import { escapeJqlString } from '@/api/jira'
 
 export type ProgressFn = (status: string) => void
 
@@ -91,7 +92,7 @@ export async function loadSelection(
     collect(
       await searchIssues(
         jira,
-        `sprint in (${sprintIds.join(',')}) ORDER BY created ASC`,
+        `sprint in (${sprintIds.map(Number).filter(Number.isFinite).join(',')}) ORDER BY created ASC`,
         statusCategories,
         (n, total) => onProgress(`Fetching sprint issues… ${n}/${total}`),
       ),
@@ -110,7 +111,7 @@ export async function loadSelection(
       collect(
         await searchIssues(
           jira,
-          `project in (${keys.map((k) => `"${k}"`).join(',')}) AND updated >= "${start}" AND created <= "${end}" ORDER BY created ASC`,
+          `project in (${keys.map((k) => `"${escapeJqlString(k)}"`).join(',')}) AND updated >= "${escapeJqlString(start)}" AND created <= "${escapeJqlString(end)}" ORDER BY created ASC`,
           statusCategories,
           (n, total) => onProgress(`Fetching board issues… ${n}/${total}`),
         ),
@@ -127,7 +128,7 @@ export async function loadSelection(
     for (let i = 0; i < missingSubKeys.length; i += 100) {
       const chunk = missingSubKeys.slice(i, i + 100)
       collect(
-        await searchIssues(jira, `key in (${chunk.join(',')})`, statusCategories),
+        await searchIssues(jira, `key in (${chunk.map((k) => `"${escapeJqlString(k)}"`).join(',')})`, statusCategories),
       )
     }
   }
