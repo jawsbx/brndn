@@ -94,16 +94,19 @@ export function SettingsDrawer() {
     setGithubState({ kind: 'idle' })
     setJiraState({ kind: 'idle' })
     setCacheState('idle')
-    getSettings().then((s) => {
-      setSettings(s)
-      setLoaded(true)
-    })
+    getSettings().then(
+      (s) => {
+        setSettings(s)
+        setLoaded(true)
+      },
+      (e) => console.error('Failed to load settings:', e),
+    )
   }, [open])
 
   const update = (patch: Partial<AppSettings>) => {
     const next = { ...settings, ...patch }
     setSettings(next)
-    if (loaded) void saveSettings(next)
+    if (loaded) saveSettings(next).catch((e) => console.error('Failed to save settings:', e))
   }
 
   const checkGithub = async () => {
@@ -134,8 +137,13 @@ export function SettingsDrawer() {
       setCacheState('confirm')
       return
     }
-    await clearAllCachedData()
-    setCacheState('cleared')
+    try {
+      await clearAllCachedData()
+      setCacheState('cleared')
+    } catch (e) {
+      console.error('Failed to clear cache:', e)
+      setCacheState('idle')
+    }
   }
 
   return (

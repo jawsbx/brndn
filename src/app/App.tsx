@@ -52,9 +52,13 @@ export function App() {
                   </Button>
                   <Button
                     onClick={() =>
-                      void seedDemoData().then((teamId) =>
-                        useAppStore.getState().setSelectedTeamId(teamId),
-                      )
+                      void seedDemoData()
+                        .then((teamId) =>
+                          useAppStore.getState().setSelectedTeamId(teamId),
+                        )
+                        .catch((e) =>
+                          useAppStore.getState().setSync(false, null, e instanceof Error ? e.message : String(e)),
+                        )
                     }
                   >
                     Load sample data
