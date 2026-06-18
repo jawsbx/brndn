@@ -68,8 +68,9 @@ export function SelectionControls({ team }: { team: Team }) {
       try {
         setSync(true, 'Refreshing sprint list…')
         setSprintOptions(mergeSprints(await fetchTeamSprints(team, true)))
-      } catch {
-        // sprint list refresh is best-effort; the selection fetch surfaces errors
+      } catch (e) {
+        console.warn('Sprint list refresh failed:', e)
+        setSprintError(e instanceof Error ? e.message : String(e))
       }
     }
     await apply(selection, true)
@@ -327,9 +328,10 @@ export function useCurrentSnapshot() {
       setSnapshot(undefined)
       return
     }
-    getSnapshot(selection).then((s) => {
-      if (!cancelled) setSnapshot(s)
-    })
+    getSnapshot(selection).then(
+      (s) => { if (!cancelled) setSnapshot(s) },
+      (err) => { console.error('Failed to load snapshot from cache:', err) },
+    )
     return () => {
       cancelled = true
     }

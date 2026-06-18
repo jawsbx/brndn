@@ -90,8 +90,9 @@ function TeamList({
     try {
       const count = await importTeams(await file.text())
       setImportNote(`Imported ${count} team${count === 1 ? '' : 's'}.`)
-    } catch {
-      setImportNote('Import failed — not a valid brndn teams file.')
+    } catch (e) {
+      const detail = e instanceof Error ? e.message : String(e)
+      setImportNote(`Import failed: ${detail}`)
     }
   }
 
@@ -154,7 +155,9 @@ function TeamList({
                     variant="danger"
                     size="sm"
                     onClick={() => {
-                      void deleteTeam(team.id)
+                      deleteTeam(team.id).catch((e) =>
+                        console.error('Failed to delete team:', e),
+                      )
                       setConfirmDelete(null)
                     }}
                   >
@@ -180,7 +183,10 @@ function TeamList({
 }
 
 function TeamEditor({ team }: { team: Team }) {
-  const update = (patch: Partial<Team>) => void saveTeam({ ...team, ...patch })
+  const update = (patch: Partial<Team>) =>
+    saveTeam({ ...team, ...patch }).catch((e) =>
+      console.error('Failed to save team:', e),
+    )
   return (
     <div className="flex h-full flex-col">
       <div className="border-b border-line-2 px-5 py-4">

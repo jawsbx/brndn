@@ -54,13 +54,13 @@ export function CalendarEditor({ team }: { team: Team }) {
               size="sm"
               disabled={!holidayDate}
               onClick={() => {
-                void saveCalendar({
+                saveCalendar({
                   ...cal,
                   holidays: [
                     ...cal.holidays,
                     { id: uid(), date: holidayDate, name: holidayName || 'Holiday' },
                   ],
-                })
+                }).catch((e) => console.error('Failed to save calendar:', e))
                 setHolidayDate('')
                 setHolidayName('')
               }}
@@ -88,10 +88,10 @@ export function CalendarEditor({ team }: { team: Team }) {
                       className="opacity-0 group-hover:opacity-100"
                       title="Remove holiday"
                       onClick={() =>
-                        void saveCalendar({
+                        saveCalendar({
                           ...cal,
                           holidays: cal.holidays.filter((x) => x.id !== h.id),
-                        })
+                        }).catch((e) => console.error('Failed to save calendar:', e))
                       }
                     >
                       <Trash2 className="size-3 text-negative" />
@@ -120,13 +120,13 @@ export function CalendarEditor({ team }: { team: Team }) {
               size="sm"
               disabled={!offDev || !offStart || !offEnd || offEnd < offStart}
               onClick={() => {
-                void saveCalendar({
+                saveCalendar({
                   ...cal,
                   timeOff: [
                     ...cal.timeOff,
                     { id: uid(), developerId: offDev!, start: offStart, end: offEnd },
                   ],
-                })
+                }).catch((e) => console.error('Failed to save calendar:', e))
                 setOffStart('')
                 setOffEnd('')
               }}
@@ -158,10 +158,10 @@ export function CalendarEditor({ team }: { team: Team }) {
                         className="opacity-0 group-hover:opacity-100"
                         title="Remove time off"
                         onClick={() =>
-                          void saveCalendar({
+                          saveCalendar({
                             ...cal,
                             timeOff: cal.timeOff.filter((x) => x.id !== entry.id),
-                          })
+                          }).catch((e) => console.error('Failed to save calendar:', e))
                         }
                       >
                         <Trash2 className="size-3 text-negative" />
