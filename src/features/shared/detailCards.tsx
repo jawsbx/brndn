@@ -5,7 +5,7 @@ import { Badge, type BadgeTone } from '@/components/ui/badge'
 import { db } from '@/data/db'
 import { issueUrl } from '@/api/jira'
 import type { EnrichedIssue, EnrichedPr } from '@/metrics/enrich'
-import type { BranchInfo } from '@/types'
+import type { BranchInfo, StatusCategory } from '@/types'
 import { formatDate, formatDays } from '@/lib/utils'
 
 export function useJiraBaseUrl(): string {
@@ -29,7 +29,11 @@ export function IssueLink({ issueKey, className }: { issueKey: string; className
   )
 }
 
-const PR_STATE_TONE: Record<EnrichedPr['state'], BadgeTone> = {
+export function statusCategoryTone(category: StatusCategory): BadgeTone {
+  return category === 'done' ? 'positive' : category === 'indeterminate' ? 'accent' : 'neutral'
+}
+
+export const PR_STATE_TONE: Record<EnrichedPr['state'], BadgeTone> = {
   merged: 'violet',
   open: 'positive',
   closed: 'negative',
@@ -128,7 +132,7 @@ export function SubtaskCardList({ subtasks }: { subtasks: EnrichedIssue[] }) {
           <header className="flex items-center gap-2">
             <IssueLink issueKey={st.key} className="text-xs font-semibold" />
             <span className="min-w-0 flex-1 truncate text-xs">{st.summary}</span>
-            <Badge tone={st.statusCategory === 'done' ? 'positive' : st.statusCategory === 'indeterminate' ? 'accent' : 'neutral'}>
+            <Badge tone={statusCategoryTone(st.statusCategory)}>
               {st.status}
             </Badge>
           </header>
@@ -175,7 +179,7 @@ export function IssueCardList({ issues }: { issues: EnrichedIssue[] }) {
           <IssueLink issueKey={issue.key} className="shrink-0 text-xs font-semibold" />
           <span className="min-w-0 flex-1 truncate text-xs">{issue.summary}</span>
           {issue.points != null ? <Badge>{issue.points} pts</Badge> : null}
-          <Badge tone={issue.statusCategory === 'done' ? 'positive' : issue.statusCategory === 'indeterminate' ? 'accent' : 'neutral'}>
+          <Badge tone={statusCategoryTone(issue.statusCategory)}>
             {issue.status}
           </Badge>
           <ExternalLink className="size-3 shrink-0 text-ink-3" />

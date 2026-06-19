@@ -5,6 +5,7 @@ import { Field, Input } from '@/components/ui/input'
 import { EmptyState } from '@/components/ui/section'
 import { getSettings } from '@/data/db'
 import { searchRepos, type RepoSearchResult } from '@/api/github'
+import { errorMessage } from '@/lib/utils'
 import type { Team } from '@/types'
 
 export function ReposTab({
@@ -34,7 +35,7 @@ export function ReposTab({
       if (!githubToken) throw new Error('Add a GitHub token in Settings first.')
       setResults(await searchRepos({ token: githubToken }, org.trim(), appId.trim()))
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
+      setError(errorMessage(e))
     } finally {
       setBusy(false)
     }

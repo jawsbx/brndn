@@ -10,6 +10,7 @@ import {
   BranchCardList,
   IssueLink,
   PrCardList,
+  statusCategoryTone,
   SubtaskCardList,
 } from '@/features/shared/detailCards'
 
@@ -61,15 +62,7 @@ export function StoriesTab({ data }: { data: EnrichedData }) {
         header: 'Status',
         accessorFn: (i) => i.status,
         cell: ({ row }) => (
-          <Badge
-            tone={
-              row.original.statusCategory === 'done'
-                ? 'positive'
-                : row.original.statusCategory === 'indeterminate'
-                  ? 'accent'
-                  : 'neutral'
-            }
-          >
+          <Badge tone={statusCategoryTone(row.original.statusCategory)}>
             {row.original.status}
           </Badge>
         ),

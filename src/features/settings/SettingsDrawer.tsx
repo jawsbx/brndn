@@ -8,6 +8,7 @@ import { clearAllCachedData, getSettings, saveSettings, DEFAULT_SETTINGS } from 
 import { validateJira } from '@/api/jira'
 import { validateGithub } from '@/api/github'
 import type { AppSettings } from '@/types'
+import { errorMessage } from '@/lib/utils'
 
 type ValidationState =
   | { kind: 'idle' }
@@ -112,7 +113,7 @@ export function SettingsDrawer() {
       const { login } = await validateGithub({ token: settings.githubToken })
       setGithubState({ kind: 'ok', message: `Connected as ${login}.` })
     } catch (e) {
-      setGithubState({ kind: 'error', message: e instanceof Error ? e.message : String(e) })
+      setGithubState({ kind: 'error', message: errorMessage(e) })
     }
   }
 
@@ -125,7 +126,7 @@ export function SettingsDrawer() {
       })
       setJiraState({ kind: 'ok', message: `Connected as ${displayName}.` })
     } catch (e) {
-      setJiraState({ kind: 'error', message: e instanceof Error ? e.message : String(e) })
+      setJiraState({ kind: 'error', message: errorMessage(e) })
     }
   }
 

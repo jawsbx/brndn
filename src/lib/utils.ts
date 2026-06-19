@@ -14,7 +14,7 @@ export function githubAvatarUrl(login: string, size = 64): string {
   return `https://github.com/${encodeURIComponent(login)}.png?size=${size}`
 }
 
-const DAY_MS = 86_400_000
+export const DAY_MS = 86_400_000
 
 export function daysBetween(from: string | Date, to: string | Date): number {
   return (new Date(to).getTime() - new Date(from).getTime()) / DAY_MS
@@ -71,4 +71,20 @@ export function median(values: number[]): number | undefined {
   if (valid.length === 0) return undefined
   const mid = Math.floor(valid.length / 2)
   return valid.length % 2 ? valid[mid] : (valid[mid - 1] + valid[mid]) / 2
+}
+
+export function numbers(values: Array<number | undefined | null>): number[] {
+  return values.filter((v): v is number => v != null)
+}
+
+export function safeRate(numerator: number, denominator: number): number | undefined {
+  return denominator > 0 ? numerator / denominator : undefined
+}
+
+export function errorMessage(e: unknown): string {
+  return e instanceof Error ? e.message : String(e)
+}
+
+export function round1(v: number | undefined): number | undefined {
+  return v == null ? undefined : Math.round(v * 10) / 10
 }
