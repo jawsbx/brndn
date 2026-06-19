@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildWorkCalendar, businessDaysBetween } from './businessDays'
-import { extractIssueKeys, prTitleWellFormed } from './linker'
+import { extractIssueKeys, prTitleWellFormed, groupByIssueKey } from './linker'
 import { normalizeSprintName } from '@/api/jira'
 import { monteCarloForecast } from './monteCarlo'
 import { buildLeaderboard, type DevRollup } from './developers'
@@ -63,6 +63,29 @@ describe('linker', () => {
     expect(prTitleWellFormed('ABC-123: Add login form', ['ABC'])).toBe(true)
     expect(prTitleWellFormed('Add login form (ABC-123)', ['ABC'])).toBe(false)
     expect(prTitleWellFormed('XYZ-9 Wrong project', ['ABC'])).toBe(false)
+  })
+})
+
+describe('groupByIssueKey', () => {
+  it('groups items by their issue keys', () => {
+    const items = [
+      { id: 1, issueKeys: ['ABC-1', 'ABC-2'] },
+      { id: 2, issueKeys: ['ABC-2'] },
+      { id: 3, issueKeys: ['ABC-3'] },
+    ]
+    const map = groupByIssueKey(items)
+    expect(map.get('ABC-1')?.map((i) => i.id)).toEqual([1])
+    expect(map.get('ABC-2')?.map((i) => i.id)).toEqual([1, 2])
+    expect(map.get('ABC-3')?.map((i) => i.id)).toEqual([3])
+  })
+
+  it('returns empty map for empty input', () => {
+    expect(groupByIssueKey([]).size).toBe(0)
+  })
+
+  it('handles items with no issue keys', () => {
+    const items = [{ id: 1, issueKeys: [] as string[] }]
+    expect(groupByIssueKey(items).size).toBe(0)
   })
 })
 
