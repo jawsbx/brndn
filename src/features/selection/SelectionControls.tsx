@@ -14,7 +14,7 @@ import {
   type SprintOption,
 } from '@/sync/selection'
 import { fetchTeamSprints, getSnapshot, loadSelection } from '@/sync/syncEngine'
-import { isoDate } from '@/lib/utils'
+import { errorMessage, isoDate } from '@/lib/utils'
 import type { Selection, Team } from '@/types'
 
 /**
@@ -42,7 +42,7 @@ export function SelectionControls({ team }: { team: Team }) {
         if (!cancelled) setSprintOptions(mergeSprints(sprints))
       })
       .catch((e) => {
-        if (!cancelled) setSprintError(e instanceof Error ? e.message : String(e))
+        if (!cancelled) setSprintError(errorMessage(e))
       })
     return () => {
       cancelled = true
@@ -58,7 +58,7 @@ export function SelectionControls({ team }: { team: Team }) {
       await loadSelection(team, next, force, (status) => setSync(true, status))
       setSync(false)
     } catch (e) {
-      setSync(false, null, e instanceof Error ? e.message : String(e))
+      setSync(false, null, errorMessage(e))
     }
   }
 

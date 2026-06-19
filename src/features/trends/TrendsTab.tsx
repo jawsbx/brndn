@@ -21,6 +21,7 @@ import { buildEnriched } from '@/metrics/enrich'
 import { rollupDevelopers } from '@/metrics/developers'
 import { codeHygiene, sprintDelivery } from '@/metrics/delivery'
 import { monteCarloForecast } from '@/metrics/monteCarlo'
+import { round1 } from '@/lib/utils'
 import type { Snapshot } from '@/types'
 
 const COLORS = {
@@ -263,6 +264,4 @@ const tooltipStyle: React.CSSProperties = {
 }
 const legendStyle: React.CSSProperties = { fontSize: 11 }
 
-function round1(v: number | undefined): number | undefined {
-  return v == null ? undefined : Math.round(v * 10) / 10
-}
+

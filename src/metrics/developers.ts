@@ -1,7 +1,7 @@
 import type { BranchInfo, Developer } from '@/types'
 import type { EnrichedData, EnrichedIssue, EnrichedPr } from './enrich'
 import { businessDaysBetween } from './businessDays'
-import { average, sum } from '@/lib/utils'
+import { average, numbers, sum } from '@/lib/utils'
 
 export interface DevRollup {
   developer: Developer
@@ -85,10 +85,6 @@ export function rollupDevelopers(data: EnrichedData): DevRollup[] {
       ).length,
     }
   })
-}
-
-function numbers(values: Array<number | undefined>): number[] {
-  return values.filter((v): v is number => v != null)
 }
 
 function escapeRe(s: string): string {

@@ -5,18 +5,13 @@ import { Badge, type BadgeTone } from '@/components/ui/badge'
 import { SearchInput } from '@/components/ui/input'
 import type { EnrichedData, EnrichedPr } from '@/metrics/enrich'
 import { cn, formatDate, formatDays, formatNumber } from '@/lib/utils'
+import { PR_STATE_TONE } from '@/features/shared/detailCards'
 
 interface PrColumn {
   id: string
   header: string
   sortValue?: (pr: EnrichedPr) => number | string
   cell: (pr: EnrichedPr) => React.ReactNode
-}
-
-const STATE_TONE: Record<EnrichedPr['state'], BadgeTone> = {
-  merged: 'violet',
-  open: 'positive',
-  closed: 'negative',
 }
 
 const COLUMNS: PrColumn[] = [
@@ -49,7 +44,7 @@ const COLUMNS: PrColumn[] = [
     id: 'status',
     header: 'Status',
     sortValue: (pr) => pr.state,
-    cell: (pr) => <Badge tone={STATE_TONE[pr.state]}>{pr.state}</Badge>,
+    cell: (pr) => <Badge tone={PR_STATE_TONE[pr.state]}>{pr.state}</Badge>,
   },
   {
     id: 'author',

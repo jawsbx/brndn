@@ -10,7 +10,7 @@ import type {
 import { PR_SIZE_LARGE } from '@/types'
 import { buildWorkCalendar, businessDaysBetween, type WorkCalendar } from './businessDays'
 import { groupByIssueKey, prTitleWellFormed } from './linker'
-import { average } from '@/lib/utils'
+import { average, DAY_MS, numbers } from '@/lib/utils'
 
 export interface EnrichedPr extends PullRequestInfo {
   codeSize: number
@@ -176,9 +176,7 @@ export function buildEnriched(
       branches: [...ownBranches, ...subBranches],
       prs: allPrs,
       cycleTimeDays,
-      avgSubtaskCycleDays: average(
-        subtasks.map((s) => s.cycleTimeDays).filter((v): v is number => v != null),
-      ),
+      avgSubtaskCycleDays: average(numbers(subtasks.map((s) => s.cycleTimeDays))),
       timeToFirstPrDays:
         issue.startedAt && firstPr && firstPr.createdAt > issue.startedAt
           ? businessDaysBetween(issue.startedAt, firstPr.createdAt, cal, developer?.id)
@@ -214,7 +212,7 @@ function computeCallouts(issue: EnrichedIssue, snapshot: Snapshot): IssueCallout
   }
   const openSince = issue.startedAt ?? issue.created
   const end = issue.completedAt ?? snapshot.endDate
-  if (!issue.completedAt && openSince && (new Date(end).getTime() - new Date(openSince).getTime()) / 86_400_000 > LONG_OPEN_DAYS) {
+  if (!issue.completedAt && openSince && (new Date(end).getTime() - new Date(openSince).getTime()) / DAY_MS > LONG_OPEN_DAYS) {
     callouts.push('long-open')
   }
   if (issue.subtasks.length > 0 && issue.subtasks.some((s) => !s.assigneeEmail)) {

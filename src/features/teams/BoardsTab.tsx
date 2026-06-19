@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { EmptyState } from '@/components/ui/section'
 import { getSettings } from '@/data/db'
 import { searchBoards, type JiraBoard } from '@/api/jira'
-import { alphaSort } from '@/lib/utils'
+import { alphaSort, errorMessage } from '@/lib/utils'
 import type { Team, TeamBoard } from '@/types'
 
 export function BoardsTab({
@@ -37,7 +37,7 @@ export function BoardsTab({
         await searchBoards({ baseUrl: jiraBaseUrl, token: jiraToken }, projectKey.trim().toUpperCase()),
       )
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
+      setError(errorMessage(e))
     } finally {
       setBusy(false)
     }

@@ -1,6 +1,5 @@
 import type { TeamCalendar } from '@/types'
-
-const DAY_MS = 86_400_000
+import { DAY_MS } from '@/lib/utils'
 
 function isWeekend(d: Date): boolean {
   const day = d.getUTCDay()
